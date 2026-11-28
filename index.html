@@ -3,134 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mawa3eed | Hospital appointments, simplified</title>
+<title>Mawa3eed | Book hospital appointments in Bahrain</title>
+<meta name="description" content="Mawa3eed is the app for booking hospital appointments in Bahrain. Track your treatments and keep your medical record in one place. Download for iPhone and Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mawa3eed | Book hospital appointments in Bahrain">
+<meta property="og:description" content="Book appointments, follow your treatment and keep your medical record in one app.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c8102e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf9f9;--panel:#ffffff;--line:#eadfe0;--text:#1c1415;--mute:#6b5f61;--red:#c8102e;--red-hi:#a30d24;
+:root{--bg:#fbf9f9;--panel:#fff;--line:#eadfe0;--text:#1c1415;--mute:#5f5456;--red:#c8102e;--red-d:#a30d24;
 --head:"Cormorant Garamond",Georgia,serif;--body:"Manrope",system-ui,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body)}
 html[lang=ar]{--head:"Amiri",serif;--body:"Tajawal",sans-serif}
 html[lang=ar] .en,html[lang=en] .ar{display:none}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.logo{font:600 30px/1 var(--head);letter-spacing:.02em}
-.logo i{font-style:normal;color:var(--red)}
-.lang{background:none;border:1px solid var(--line);color:var(--text);padding:8px 18px;border-radius:99px;font:500 15px var(--body);cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(251,249,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:600 28px/1 var(--head);text-decoration:none}.logo i{font-style:normal;color:var(--red)}
+.lang{background:none;border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:99px;font:500 15px var(--body);cursor:pointer}
 .lang:hover{border-color:var(--red)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0 96px}
-h1{font:500 clamp(44px,7vw,84px)/1.02 var(--head);margin:0 0 24px;letter-spacing:-.01em}
-html[lang=ar] h1{line-height:1.3}
-.lead{color:var(--mute);max-width:46ch;margin:0 0 36px;font-size:19px}
-.stores{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;flex-direction:column;padding:12px 28px;border-radius:10px;text-decoration:none;min-width:190px;transition:background .2s,border-color .2s}
-.btn small{font-size:12px;opacity:.8}
-.btn b{font:600 18px var(--body)}
-.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red-hi)}
-.btn.o{border:1px solid #d9c3c6}.btn.o:hover{border-color:var(--red-hi)}
-.phone{width:290px;margin:0 auto;border:1px solid #2a2022;border-radius:42px;padding:12px;background:#141012;box-shadow:0 30px 80px rgba(200,16,46,.18)}
-.screen{border-radius:32px;background:var(--panel);padding:22px 18px;min-height:540px;border:1px solid var(--line)}
-.screen h3{font:600 24px var(--head);margin:0 0 2px}
-.screen .sub{color:var(--mute);font-size:13px;margin:0 0 18px}
-.appt{border-inline-start:3px solid var(--red);background:#fdecee;padding:12px 14px;border-radius:8px;margin-bottom:22px}
+h1,h2,h3{font-family:var(--head);margin:0;font-weight:500}
+h1{font-size:clamp(42px,11vw,82px);line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(32px,7vw,52px);line-height:1.12;max-width:20ch;margin-bottom:32px}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.35}
+h3{font-size:26px;font-weight:600}
+p{margin:0}
+.lead{color:var(--mute);font-size:19px;max-width:46ch;margin:20px 0 30px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:flex;flex-direction:column;flex:1 1 170px;max-width:240px;padding:12px 26px;border-radius:10px;text-decoration:none;transition:background .2s,border-color .2s}
+.btn small{font-size:12px;opacity:.85}.btn b{font:600 18px var(--body)}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red-d)}
+.btn.o{border:1px solid #d9c3c6}.btn.o:hover{border-color:var(--red)}
+.hero{padding:40px 0 72px;display:grid;gap:48px}
+.phone{width:min(290px,100%);margin:0 auto;border:1px solid #2a2022;border-radius:40px;padding:11px;background:#141012;box-shadow:0 30px 70px rgba(200,16,46,.16)}
+.screen{border-radius:30px;background:var(--panel);padding:20px 16px;min-height:430px}
+.screen h3{font-size:23px;margin-bottom:2px}.screen .sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+.appt{border-inline-start:3px solid var(--red);background:#fdecee;padding:11px 13px;border-radius:8px;margin-bottom:18px}
 .appt b{display:block;font-size:15px}.appt span{font-size:13px;color:var(--mute)}
-.bar{height:6px;background:#f0e4e5;border-radius:9px;margin:6px 0 16px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
-.row{display:flex;justify-content:space-between;font-size:13.5px}
-.row em{font-style:normal;color:var(--red-hi);font-size:12.5px}
-section{padding:88px 0;border-top:1px solid var(--line)}
-h2{font:500 clamp(34px,4.5vw,54px)/1.1 var(--head);margin:0 0 48px;max-width:18ch}
-html[lang=ar] h2{line-height:1.35}
-.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
-.feat div{padding:26px 0;border-bottom:1px solid var(--line)}
-.feat h3{font:600 26px var(--head);margin:0 0 6px}
-.feat p{margin:0;color:var(--mute)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.two h3{font:500 38px var(--head);margin:0 0 14px;color:var(--red-hi)}
-.two ul{margin:0;padding:0;list-style:none}
-.two li{padding:12px 0;border-bottom:1px solid var(--line)}
+.bar{height:6px;background:#f0e4e5;border-radius:9px;margin:6px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.row em{font-style:normal;color:var(--red-d);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:13px}
+.chips .on{background:var(--red);border-color:var(--red);color:#fff}
+.rec{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.rec span{display:block;color:var(--mute);font-size:12.5px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.lines>div{padding:22px 0;border-bottom:1px solid var(--line)}
+.lines p{color:var(--mute);margin-top:4px}
+.about p{max-width:60ch;font-size:19px;color:var(--mute)}
+.two{display:grid;gap:40px}.two h3{font-size:36px;font-weight:500;color:var(--red-d);margin-bottom:10px}
+.two ul{list-style:none;margin:0;padding:0}.two li{padding:12px 0;border-bottom:1px solid var(--line)}
+.gal{display:grid;gap:36px}.gal figcaption{text-align:center;margin-top:14px;color:var(--mute);font-size:15px}
+.gal figure{margin:0}
 .cta{text-align:center;background:radial-gradient(ellipse at center,rgba(200,16,46,.08),transparent 65%)}
-.cta h2{margin-inline:auto}.cta .stores{justify-content:center}
-footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
-@media(max-width:820px){.hero,.two,.feat{grid-template-columns:1fr;gap:40px}.hero{padding-top:24px}section{padding:64px 0}.btn{flex:1}}
+.cta h2{margin-inline:auto}.cta .stores{justify-content:center}.cta p{color:var(--mute);margin:-12px auto 28px;max-width:44ch}
+footer{padding:28px 0 96px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+.float{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--red);color:#fff;text-align:center;padding:14px;border-radius:99px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(200,16,46,.35)}
+@media(min-width:820px){
+.wrap{padding:0 32px}.hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:88px 0 112px;gap:56px}
+section{padding:96px 0}.lines{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.two{grid-template-columns:1fr 1fr;gap:64px}.gal{grid-template-columns:repeat(3,1fr);gap:24px}
+.float{inset-inline:auto 28px;bottom:28px;padding:14px 28px}html[dir=rtl] .float{inset-inline:28px auto}footer{padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="logo">Mawa<i>3</i>eed</div>
-<button class="lang" id="lang" aria-label="Switch language"><span class="en">العربية</span><span class="ar">English</span></button>
-</header>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Mawa3eed">Mawa<i>3</i>eed</a>
+<button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
+</div></header>
 
-<div class="hero">
+<main id="main">
+<div class="wrap hero" id="top">
 <div>
 <h1><span class="en">Your hospital visit, booked in seconds.</span><span class="ar">موعدك في المستشفى، يُحجز في ثوانٍ.</span></h1>
-<p class="lead"><span class="en">Mawa3eed lets you book appointments, follow your treatment and keep your medical record in one place. No phone calls, no waiting on hold.</span><span class="ar">مواعيد تتيح لك حجز المواعيد ومتابعة علاجك والاحتفاظ بسجلك الطبي في مكان واحد. بلا اتصالات ولا انتظار.</span></p>
+<p class="lead"><span class="en">Book appointments, follow your treatment and keep your medical record in one app. No phone calls, no waiting on hold.</span><span class="ar">احجز مواعيدك وتابع علاجك واحتفظ بسجلك الطبي في تطبيق واحد. بلا اتصالات ولا انتظار.</span></p>
 <div class="stores">
-<a class="btn p" href="#"><small><span class="en">Download on the</span><span class="ar">حمّل من</span></small><b>App Store</b></a>
-<a class="btn o" href="#"><small><span class="en">Get it on</span><span class="ar">حمّل من</span></small><b>Google Play</b></a>
+<a class="btn p" href="#download"><small><span class="en">Download on the</span><span class="ar">حمّل من</span></small><b>App Store</b></a>
+<a class="btn o" href="#download"><small><span class="en">Get it on</span><span class="ar">حمّل من</span></small><b>Google Play</b></a>
 </div>
 </div>
-<div class="phone" role="img" aria-label="Mawa3eed app screen">
-<div class="screen">
+<div class="phone" role="img" aria-label="Mawa3eed app: next appointment and treatment tracker"><div class="screen">
 <h3><span class="en">Good morning</span><span class="ar">صباح الخير</span></h3>
 <p class="sub"><span class="en">Your next visit</span><span class="ar">زيارتك القادمة</span></p>
 <div class="appt"><b><span class="en">Cardiology, Dr. Sara</span><span class="ar">القلب، د. سارة</span></b><span><span class="en">Tomorrow, 10:30 AM</span><span class="ar">غدًا، 10:30 ص</span></span></div>
 <p class="sub"><span class="en">Treatment tracker</span><span class="ar">متابعة العلاج</span></p>
-<div class="row"><span><span class="en">Medication course</span><span class="ar">كورس الدواء</span></span><em><span class="en">In progress</span><span class="ar">قيد التنفيذ</span></em></div>
-<div class="bar"><i style="width:65%"></i></div>
-<div class="row"><span><span class="en">Blood test</span><span class="ar">فحص الدم</span></span><em><span class="en">Completed</span><span class="ar">مكتمل</span></em></div>
-<div class="bar"><i style="width:100%"></i></div>
-<div class="row"><span><span class="en">Follow-up visit</span><span class="ar">زيارة متابعة</span></span><em><span class="en">Scheduled</span><span class="ar">مجدولة</span></em></div>
-<div class="bar"><i style="width:20%"></i></div>
-</div>
-</div>
-</div>
+<div class="row"><span><span class="en">Medication course</span><span class="ar">كورس الدواء</span></span><em><span class="en">In progress</span><span class="ar">قيد التنفيذ</span></em></div><div class="bar"><i style="width:65%"></i></div>
+<div class="row"><span><span class="en">Blood test</span><span class="ar">فحص الدم</span></span><em><span class="en">Completed</span><span class="ar">مكتمل</span></em></div><div class="bar"><i style="width:100%"></i></div>
+<div class="row"><span><span class="en">Follow-up visit</span><span class="ar">زيارة متابعة</span></span><em><span class="en">Scheduled</span><span class="ar">مجدولة</span></em></div><div class="bar"><i style="width:20%"></i></div>
+</div></div>
 </div>
 
-<section><div class="wrap">
+<section class="about" id="about"><div class="wrap">
+<h2><span class="en">Healthcare in Bahrain, made simple.</span><span class="ar">الرعاية الصحية في البحرين، ببساطة.</span></h2>
+<p><span class="en">Mawa3eed means “appointments” in Arabic. We built it for patients who are tired of calling the hospital, and for hospitals that want a clearer picture of their patients’ care. We are starting in Bahrain and growing to more countries.</span><span class="ar">«مواعيد» تطبيق صُنع للمرضى الذين سئموا الاتصال بالمستشفى، وللمستشفيات التي تريد رؤية أوضح لرعاية مرضاها. نبدأ من البحرين ونتوسع إلى دول أخرى.</span></p>
+</div></section>
+
+<section id="services"><div class="wrap">
 <h2><span class="en">Everything about your care, in one app.</span><span class="ar">كل ما يخص رعايتك، في تطبيق واحد.</span></h2>
-<div class="feat">
-<div><h3><span class="en">Book in a few taps</span><span class="ar">احجز بلمسات قليلة</span></h3><p><span class="en">Pick a hospital, a doctor and a time. Skip the phone call.</span><span class="ar">اختر المستشفى والطبيب والوقت. وداعًا للاتصالات.</span></p></div>
-<div><h3><span class="en">Your medical record</span><span class="ar">سجلك الطبي</span></h3><p><span class="en">Past visits and results are saved and easy to find.</span><span class="ar">زياراتك ونتائجك السابقة محفوظة وسهلة الوصول.</span></p></div>
-<div><h3><span class="en">Treatments from your doctor</span><span class="ar">علاجات من طبيبك</span></h3><p><span class="en">See exactly what your doctor prescribed, in plain language.</span><span class="ar">اطّلع على ما وصفه لك الطبيب بوضوح.</span></p></div>
+<div class="lines">
+<div><h3><span class="en">Book in a few taps</span><span class="ar">احجز بلمسات قليلة</span></h3><p><span class="en">Pick a hospital, a doctor and a time.</span><span class="ar">اختر المستشفى والطبيب والوقت.</span></p></div>
+<div><h3><span class="en">Your medical record</span><span class="ar">سجلك الطبي</span></h3><p><span class="en">Past visits and results, saved and easy to find.</span><span class="ar">زياراتك ونتائجك السابقة محفوظة وسهلة الوصول.</span></p></div>
+<div><h3><span class="en">Treatments from your doctor</span><span class="ar">علاجات من طبيبك</span></h3><p><span class="en">See exactly what your doctor prescribed.</span><span class="ar">اطّلع على ما وصفه لك الطبيب بوضوح.</span></p></div>
 <div><h3><span class="en">Treatment tracker</span><span class="ar">متابعة العلاج</span></h3><p><span class="en">Log your progress and see the status of every treatment.</span><span class="ar">سجّل تقدمك وتابع حالة كل علاج.</span></p></div>
 </div>
 </div></section>
 
-<section><div class="wrap">
-<h2><span class="en">Built for patients and hospitals.</span><span class="ar">مصمم للمرضى والمستشفيات.</span></h2>
+<section id="why"><div class="wrap">
+<h2><span class="en">Why Mawa3eed.</span><span class="ar">لماذا مواعيد؟</span></h2>
 <div class="two">
-<div><h3><span class="en">For patients</span><span class="ar">للمرضى</span></h3>
-<ul><li><span class="en">Book and reschedule from your phone</span><span class="ar">احجز وغيّر موعدك من هاتفك</span></li>
+<div><h3><span class="en">For patients</span><span class="ar">للمرضى</span></h3><ul>
+<li><span class="en">Much easier than calling the hospital</span><span class="ar">أسهل بكثير من الاتصال بالمستشفى</span></li>
 <li><span class="en">Understand your treatment and progress</span><span class="ar">افهم علاجك وتقدمك</span></li>
-<li><span class="en">Keep your full record with you</span><span class="ar">سجلك الكامل معك دائمًا</span></li></ul></div>
-<div><h3><span class="en">For hospitals</span><span class="ar">للمستشفيات</span></h3>
-<ul><li><span class="en">Fill your schedule with fewer missed visits</span><span class="ar">جدول ممتلئ وغياب أقل</span></li>
+<li><span class="en">Your full record, always with you</span><span class="ar">سجلك الكامل معك دائمًا</span></li></ul></div>
+<div><h3><span class="en">For hospitals</span><span class="ar">للمستشفيات</span></h3><ul>
 <li><span class="en">Analytics on appointments and treatments</span><span class="ar">تحليلات للمواعيد والعلاجات</span></li>
-<li><span class="en">Less time on the phone, more time on care</span><span class="ar">وقت أقل على الهاتف ووقت أكثر للرعاية</span></li></ul></div>
+<li><span class="en">Fewer missed visits, a fuller schedule</span><span class="ar">غياب أقل وجدول أكثر امتلاءً</span></li>
+<li><span class="en">Less time on the phone, more on care</span><span class="ar">وقت أقل على الهاتف ووقت أكثر للرعاية</span></li></ul></div>
 </div>
 </div></section>
 
-<section class="cta"><div class="wrap">
+<section id="gallery"><div class="wrap">
+<h2><span class="en">A look inside the app.</span><span class="ar">نظرة داخل التطبيق.</span></h2>
+<div class="gal">
+<figure><div class="phone" role="img" aria-label="Booking screen"><div class="screen">
+<h3><span class="en">Book a visit</span><span class="ar">احجز زيارة</span></h3><p class="sub"><span class="en">Dr. Sara, Cardiology</span><span class="ar">د. سارة، القلب</span></p>
+<div class="chips"><span>9:00</span><span class="on">10:30</span><span>11:15</span><span>1:00</span><span>2:30</span><span>4:00</span></div>
+<div class="appt"><b><span class="en">Selected</span><span class="ar">المحدد</span></b><span><span class="en">Tomorrow, 10:30 AM</span><span class="ar">غدًا، 10:30 ص</span></span></div></div></div>
+<figcaption><span class="en">Book</span><span class="ar">الحجز</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Medical record screen"><div class="screen">
+<h3><span class="en">My record</span><span class="ar">سجلي</span></h3><p class="sub"><span class="en">Latest entries</span><span class="ar">آخر السجلات</span></p>
+<div class="rec"><span class="en">Check-up<span>12 Oct, Dr. Sara</span></span><span class="ar">فحص عام<span>12 أكتوبر، د. سارة</span></span></div>
+<div class="rec"><span class="en">Blood test<span>3 Oct, Lab</span></span><span class="ar">فحص الدم<span>3 أكتوبر، المختبر</span></span></div>
+<div class="rec"><span class="en">Prescription<span>3 Oct, Dr. Sara</span></span><span class="ar">وصفة طبية<span>3 أكتوبر، د. سارة</span></span></div></div></div>
+<figcaption><span class="en">Records</span><span class="ar">السجل</span></figcaption></figure>
+<figure><div class="phone" role="img" aria-label="Treatment tracker screen"><div class="screen">
+<h3><span class="en">My treatment</span><span class="ar">علاجي</span></h3><p class="sub"><span class="en">Week 2 of 3</span><span class="ar">الأسبوع 2 من 3</span></p>
+<div class="row"><span><span class="en">Medication</span><span class="ar">الدواء</span></span><em>65%</em></div><div class="bar"><i style="width:65%"></i></div>
+<div class="row"><span><span class="en">Daily walk</span><span class="ar">المشي اليومي</span></span><em>40%</em></div><div class="bar"><i style="width:40%"></i></div>
+<div class="row"><span><span class="en">Follow-up</span><span class="ar">المتابعة</span></span><em><span class="en">Scheduled</span><span class="ar">مجدولة</span></em></div><div class="bar"><i style="width:20%"></i></div></div></div>
+<figcaption><span class="en">Track</span><span class="ar">المتابعة</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="cta" id="download"><div class="wrap">
 <h2><span class="en">Start booking today.</span><span class="ar">ابدأ الحجز اليوم.</span></h2>
+<p><span class="en">Free to download on iPhone and Android.</span><span class="ar">التحميل متاح على آيفون وأندرويد.</span></p>
 <div class="stores">
 <a class="btn p" href="#"><small><span class="en">Download on the</span><span class="ar">حمّل من</span></small><b>App Store</b></a>
 <a class="btn o" href="#"><small><span class="en">Get it on</span><span class="ar">حمّل من</span></small><b>Google Play</b></a>
 </div>
 </div></section>
+</main>
 
-<footer><span class="en">Mawa3eed, proudly made in Bahrain.</span><span class="ar">مواعيد، صُنع بفخر في البحرين.</span></footer>
+<footer><div class="wrap"><span class="en">© 2026 Mawa3eed. Made in Bahrain.</span><span class="ar">© 2026 مواعيد. صُنع في البحرين.</span></div></footer>
+<a class="float" href="#download"><span class="en">Download the app</span><span class="ar">حمّل التطبيق</span></a>
 
 <script>
-var b=document.getElementById('lang'),h=document.documentElement;
-b.addEventListener('click',function(){var ar=h.lang==='en';h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';});
+var h=document.documentElement;
+document.getElementById('lang').addEventListener('click',function(){var ar=h.lang==='en';h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';});
 </script>
 </body>
 </html>
